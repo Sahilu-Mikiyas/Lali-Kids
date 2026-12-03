@@ -64,14 +64,14 @@ export const PROMO = {
     care: "Every Lali story is made with care.",
     over: (n: number) => `Over ${n}`,
     stories: "stories",
-    proofSub: "in English and Amharic, for ages 3 to 9",
+    proofSub: "across our library and learning packages",
     url: "lali-kids.onrender.com",
   },
   am: {
     care: "እያንዳንዱ የላሊ ተረት በጥንቃቄ የተሰራ ነው።",
     over: (n: number) => `ከ${n} በላይ`,
     stories: "ተረቶች",
-    proofSub: "በአማርኛና በእንግሊዝኛ፣ ከ3 እስከ 9 ዓመት ለሆኑ ልጆች",
+    proofSub: "በቤተ-መጻሕፍታችንና በመማሪያ ጥቅሎቻችን",
     url: "lali-kids.onrender.com",
   },
 };

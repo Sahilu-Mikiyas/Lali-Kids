@@ -396,7 +396,7 @@ const en = {
       pitch: {
         hook: "Busy days? You can’t teach them everything. Let stories help.",
         values: ["Kindness", "Courage", "Good manners", "Saying sorry", "Trying again"],
-        proof: "Over 280 stories, in English and Amharic, made with care for ages 3 to 9.",
+        proof: "Over 280 stories across our library and learning packages, in English and Amharic, for ages 3 to 9.",
         contrast: "No ads. Nothing made to keep them scrolling. Just good stories.",
         start: "Start reading",
         cta: "Start reading with Lali",
@@ -1489,7 +1489,7 @@ const am: Dict = {
       pitch: {
         hook: "ሥራ በዝቶብዎታል? ሁሉንም ነገር ብቻዎን ማስተማር አይችሉም። ተረቶች ያግዙዎት።",
         values: ["ደግነት", "ድፍረት", "መልካም ሥነ ምግባር", "ይቅርታ መጠየቅ", "እንደገና መሞከር"],
-        proof: "ከ280 በላይ ተረቶች፣ በአማርኛና በእንግሊዝኛ፣ ከ3 እስከ 9 ዓመት ለሆኑ ልጆች በጥንቃቄ የተሰሩ።",
+        proof: "በቤተ-መጻሕፍታችንና በመማሪያ ጥቅሎቻችን ከ280 በላይ ተረቶች፣ በአማርኛና በእንግሊዝኛ፣ ከ3 እስከ 9 ዓመት ለሆኑ ልጆች።",
         contrast: "ማስታወቂያ የለም። ማለቂያ የሌለው ማሸብለል የለም። ጥሩ ተረቶች ብቻ።",
         start: "ማንበብ ይጀምሩ",
         cta: "ከላሊ ጋር ማንበብ ይጀምሩ",

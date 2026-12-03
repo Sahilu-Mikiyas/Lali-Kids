@@ -12,7 +12,7 @@
     0 "Busy days? You can't teach them everything. Let stories help."   hook
     1 "Every Lali story is made with care."                            pages
     2 "Kindness. Courage. Good manners. Saying sorry. Trying again."   values
-    3 "Over 280 stories, in English and Amharic, for ages 3 to 9."     proof
+    3 "Over 280 stories, across our library and learning packages."  proof
     4 "No ads. Nothing made to keep them scrolling. Just good stories." end
     5 "Start reading with Lali!"                                       end
 */
