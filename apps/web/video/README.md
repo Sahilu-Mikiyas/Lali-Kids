@@ -57,9 +57,8 @@ any clip.
 - **Real narrators** are the plan, above all for Amharic: there is no good computer voice for
   Amharic, and the rule stands that an English voice never reads Amharic. The recordings made for
   the reader (Admin → narration) can be exported for this, one clip per page.
-- **The English voice** is a computer voice from vidIQ (ElevenLabs voice "Bella",
-  `hpp4J3VqNfWAUOO0d1Us`), chosen by the founder for the English channel. Send all of a story's
-  lines in one `scriptLines` job (one clip per line; about 28 credits per 1,000 characters).
+- **The English voice** is Kokoro, run locally with `video/kokoro.py` (voice af_heart; free, no
+  credits): one clip per line. The first pilot videos used vidIQ's "Bella"; new ones use Kokoro.
 - **Without clips** a language becomes a read-along video: the words light up at a calm reading
   pace over the music.
 
@@ -84,8 +83,9 @@ python3 video/music.py $W/audio 31 11
 node video/assemble.mjs $W/promo-en.json $W/promo-segs-en $W/audio $W/narration-en $W/promo-en.mp4
 ```
 
-- **English voice:** six lines in one vidIQ job (Bella, as above), saved as `line-0.mp3` …
-  `line-5.mp3` (the lines are listed at the top of `promo-plan.mjs`; about 300 characters).
+- **English voice:** Kokoro, run locally with `video/kokoro.py` (voice af_heart, no credits),
+  saved as `line-0.mp3` … `line-5.mp3` (the lines are listed at the top of `promo-plan.mjs`;
+  write "Lahlee" and "two hundred and eighty" so they are said right).
 - **Amharic:** no voice (no computer voice reads Amharic, and an English voice never does):
   the same beats with the words on screen, music and chimes.
 - The words stay in the column x 60–900 and above y 1500, clear of the Shorts/Reels buttons.
