@@ -101,12 +101,12 @@ export function BookplateText({ name, lang, sky = false }: { name: string; lang:
 export type ChoiceState = { picked: number | undefined; tried: ReadonlySet<string>; onChoose: (option: number) => void; ready: boolean };
 
 /** The question on the words' side of a choice page: "Which way should Lali go?", pointing at the pictures. */
-export function ChoicePrompt({ story, page, lang, picked }: { story: Story; page: number; lang: Lang; picked: number | undefined }) {
+export function ChoicePrompt({ story, page, lang, picked, compact = false }: { story: Story; page: number; lang: Lang; picked: number | undefined; compact?: boolean }) {
   const c = story.pages[page]?.choices;
   if (!c?.options.length) return null;
   const t = dict[lang].choices;
   return (
-    <p className={`rounded-[0.8em] bg-[#FFF1C9] px-[0.7em] py-[0.4em] text-center text-[0.85em] font-black text-[#7A3E00] ${lang === "am" ? "font-ethiopic" : ""}`} data-choice-prompt={page}>
+    <p className={`rounded-[0.8em] bg-[#FFF1C9] px-[0.7em] ${compact ? "py-[0.2em] leading-snug" : "py-[0.4em]"} text-center text-[0.85em] font-black text-[#7A3E00] ${lang === "am" ? "font-ethiopic" : ""}`} data-choice-prompt={page}>
       {c.prompt[lang] || t.choose} <span className="font-bold text-[#A0661A]">{picked === undefined ? t.pick : ""}</span>
     </p>
   );
@@ -116,8 +116,9 @@ export function ChoicePrompt({ story, page, lang, picked }: { story: Story; page
  * "What should happen next?": one big button per option, on the page's picture, each with a
  * little window onto the page it leads to. `picked` shows the choice made; options not tried yet
  * get a "New!" badge once the child has read the story another way.
+ * `compact` (a phone held sideways): one low row, each window a small picture beside its name.
  */
-export function ChoiceButtons({ story, page, lang, live, choice }: { story: Story; page: number; lang: Lang; live: boolean; choice: ChoiceState }) {
+export function ChoiceButtons({ story, page, lang, live, choice, compact = false }: { story: Story; page: number; lang: Lang; live: boolean; choice: ChoiceState; compact?: boolean }) {
   const c = story.pages[page]?.choices;
   if (!c?.options.length) return null;
   const t = dict[lang].choices;
@@ -137,15 +138,15 @@ export function ChoiceButtons({ story, page, lang, live, choice }: { story: Stor
             data-picked={on ? "" : undefined}
             aria-pressed={on}
             onClick={() => live && onChoose(i)}
-            className={`choice-card group relative flex flex-col overflow-hidden rounded-[0.8em] border-[3px] border-white bg-white text-left shadow-[0_4px_0_rgba(0,0,0,.25)] transition duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none ${
+            className={`choice-card group relative flex ${compact ? "h-[3.1em] flex-row items-stretch" : "flex-col"} overflow-hidden rounded-[0.8em] border-[3px] border-white bg-white text-left shadow-[0_4px_0_rgba(0,0,0,.25)] transition duration-200 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none ${
               on ? "!border-gold ring-4 ring-gold/60" : ""
             } ${ready && picked === undefined ? "choice-glow" : ""}`}
             style={vars({ "--delay": `${i * 0.35}s` })}
           >
-            <span className="pointer-events-none relative block aspect-[2/1] w-full overflow-hidden" style={{ background: story.color }} aria-hidden>
+            <span className={`pointer-events-none relative block shrink-0 overflow-hidden ${compact ? "aspect-[4/3] h-full" : "aspect-[2/1] w-full"}`} style={{ background: story.color }} aria-hidden>
               <PageArt story={story} page={o.goTo} />
             </span>
-            <span className="flex min-h-[2em] items-center justify-center px-[0.4em] py-[0.2em] text-center text-[0.78em] font-black leading-tight text-ink">{o.label[lang]}</span>
+            <span className={`flex min-h-[2em] items-center justify-center px-[0.4em] py-[0.2em] text-center font-black leading-tight text-ink ${compact ? "flex-1 text-[0.86em]" : "text-[0.78em]"}`}>{o.label[lang]}</span>
             {on && (
               <span className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-gold text-sm font-black text-ink shadow" aria-hidden>
                 ✓

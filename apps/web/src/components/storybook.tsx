@@ -189,7 +189,8 @@ function ArtFace({
         }}
       >
         <div className="w-full">
-          <ChoiceButtons story={story} page={page} lang={lang} live={tap} choice={choice} />
+          {/* (a phone held sideways: one low row, each choice a little picture beside its name) */}
+          <ChoiceButtons story={story} page={page} lang={lang} live={tap} choice={choice} compact={bleed.layout.short} />
         </div>
       </div>
     ) : null;
@@ -308,9 +309,12 @@ function EndText({
   canTryOther,
   classroom,
   sky = false,
+  wide = false,
 }: {
   /** On the night sky (no card): light ink. */
   sky?: boolean;
+  /** A phone held sideways: the parts side by side, in two columns, so nothing has to scroll. */
+  wide?: boolean;
   storyId: string;
   lang: Lang;
   interactive: boolean;
@@ -332,90 +336,97 @@ function EndText({
   const stars = useStars();
   // The new star is counted when the flying star lands.
   const shown = starLanded ? stars : Math.max(0, stars - 1);
+  const gap = wide ? "gap-[0.35em]" : chosen?.length ? "gap-[0.4em]" : "gap-[0.55em]";
+  // Two columns when wide (The End, the name, the choices made, the star and its words; then how often she
+  // was found, the pages read aloud and the buttons), else one.
+  const col = wide ? `flex min-w-0 flex-col items-center justify-center ${gap}` : "contents";
   return (
-    <div className={`flex flex-1 flex-col items-center justify-center text-center ${chosen?.length ? "gap-[0.4em]" : "gap-[0.55em]"}`}>
-      <p className={`font-display font-black leading-none ${sky ? "text-[var(--accent)]" : "text-coral"} ${chosen?.length ? "text-[1.8em]" : "text-[2.2em]"}`}>
-        <Swap lang={lang}>{(l) => READER[l].theEnd}</Swap>
-      </p>
-      {name && (
-        <p className={`font-display text-[1.15em] font-black ${sky ? "text-[var(--ink)]" : "text-ink"}`} data-end-name={name}>
-          <Swap lang={lang}>{(l) => dict[l].storyName.wellDone(name)}</Swap>
+    <div className={`flex-1 text-center ${wide ? "grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-x-[0.8em]" : `flex flex-col items-center justify-center ${gap}`}`} data-end-wide={wide ? "" : undefined}>
+      <div className={col}>
+        <p className={`font-display font-black leading-none ${sky ? "text-[var(--accent)]" : "text-coral"} ${chosen?.length ? "text-[1.8em]" : "text-[2.2em]"}`}>
+          <Swap lang={lang}>{(l) => READER[l].theEnd}</Swap>
         </p>
-      )}
-      {chosen && chosen.length > 0 && (
-        <p className="rounded-[1em] bg-[#FFF1C9] px-3 py-1 text-[0.8em] font-black leading-snug text-[#7A3E00]" data-end-chosen="">
-          <Swap lang={lang}>{(l) => dict[l].choices.youChose(chosen.map((c) => (l === "en" ? c[l].charAt(0).toLowerCase() + c[l].slice(1) : c[l])).join(` ${dict[l].choices.and} `))}</Swap>
-          {interactive && canTryOther && (
-            <span className="block text-[0.9em] font-bold text-[#A0661A]" data-end-try-other="">
-              <Swap lang={lang}>{(l) => dict[l].choices.tryOther}</Swap>
-            </span>
-          )}
-        </p>
-      )}
-      {interactive && (
-        <div
-          data-star-counter=""
-          className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 font-display text-[1.15em] font-black text-ink shadow-[0_3px_0_rgba(27,42,78,.15)]"
-          aria-label={`${shown} stars`}
-        >
-          <StarIcon className="h-[1.3em] w-[1.3em]" />
-          <span className="tabular-nums">{shown}</span>
-        </div>
-      )}
-      <p className="max-w-xs text-[0.85em]">
-        <Swap lang={lang}>
-          {(l) => (
-            <>
-              {READER[l].finished}
-              {interactive && stars > 0 && (
-                // Room is kept for it, so nothing moves when the star lands.
-                <span className={`transition-opacity duration-500 ${starLanded ? "" : "opacity-0"}`}> {READER[l].starsNow(stars)}</span>
-              )}
-            </>
-          )}
-        </Swap>
-      </p>
-      {interactive && finds && (
-        <p className={`flex items-center gap-1.5 rounded-full ${sky ? "bg-[#FFF1C9]" : "bg-gold/20"} px-3 py-1 text-[0.8em] font-bold text-[#7A3E00]`} data-end-finds="">
-          <svg viewBox="0 0 40 40" className="h-[1.4em] w-[1.4em] shrink-0" aria-hidden>
-            <BeeShape />
-          </svg>
+        {name && (
+          <p className={`font-display text-[1.15em] font-black ${sky ? "text-[var(--ink)]" : "text-ink"}`} data-end-name={name}>
+            <Swap lang={lang}>{(l) => dict[l].storyName.wellDone(name)}</Swap>
+          </p>
+        )}
+        {chosen && chosen.length > 0 && (
+          <p className="rounded-[1em] bg-[#FFF1C9] px-3 py-1 text-[0.8em] font-black leading-snug text-[#7A3E00]" data-end-chosen="">
+            <Swap lang={lang}>{(l) => dict[l].choices.youChose(chosen.map((c) => (l === "en" ? c[l].charAt(0).toLowerCase() + c[l].slice(1) : c[l])).join(` ${dict[l].choices.and} `))}</Swap>
+            {interactive && canTryOther && (
+              <span className="block text-[0.9em] font-bold text-[#A0661A]" data-end-try-other="">
+                <Swap lang={lang}>{(l) => dict[l].choices.tryOther}</Swap>
+              </span>
+            )}
+          </p>
+        )}
+        {interactive && (
+          <div
+            data-star-counter=""
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 font-display text-[1.15em] font-black text-ink shadow-[0_3px_0_rgba(27,42,78,.15)]"
+            aria-label={`${shown} stars`}
+          >
+            <StarIcon className="h-[1.3em] w-[1.3em]" />
+            <span className="tabular-nums">{shown}</span>
+          </div>
+        )}
+        <p className="max-w-xs text-[0.85em]">
           <Swap lang={lang}>
-            {(l) =>
-              finds.found === 0
-                ? dict[l].findLali.endingNone
-                : finds.found >= finds.total
-                  ? dict[l].findLali.endingAll(finds.total)
-                  : dict[l].findLali.ending(finds.found, finds.total)
-            }
+            {(l) => (
+              <>
+                {READER[l].finished}
+                {interactive && stars > 0 && (
+                  // Room is kept for it, so nothing moves when the star lands.
+                  <span className={`transition-opacity duration-500 ${starLanded ? "" : "opacity-0"}`}> {READER[l].starsNow(stars)}</span>
+                )}
+              </>
+            )}
           </Swap>
         </p>
-      )}
-      {interactive && readAloud && readAloud.read > 0 && (
-        <p className="flex items-center gap-1.5 rounded-full bg-[#DDF5D9] px-3 py-1 text-[0.8em] font-bold text-[#13723F]" data-end-read-aloud={readAloud.read}>
-          <span aria-hidden className="tracking-[-0.2em]">
-            {"⭐".repeat(Math.min(5, readAloud.read))}
-          </span>
-          <Swap lang={lang}>{(l) => (readAloud.read >= readAloud.total ? dict[l].mic.readAll : dict[l].mic.readPages(readAloud.read))}</Swap>
-        </p>
-      )}
-      {interactive && (
-        <div className="flex flex-wrap justify-center gap-3 text-base">
-          <button type="button" className={`btn btn-plain ${canTryOther ? "choice-glow" : ""}`} onClick={onAgain} data-read-again="">
-            <Swap lang={lang}>{(l) => READER[l].readAgain}</Swap>
-          </button>
-          {!classroom && <StickersLink lang={lang} />}
-          <MoreStoriesLink lang={lang} href={classroom?.shelfHref} />
-          {!classroom && (
-            <ActivitiesLink
-              lang={lang}
-              storyId={storyId}
-              className={`self-center rounded-full px-2 py-1 text-[0.85em] font-bold underline decoration-2 underline-offset-4 ${sky ? "text-[var(--ink)] decoration-[var(--accent)]" : "text-blue hover:text-ink"}`}
-            />
-          )}
-        </div>
-      )}
-
+      </div>
+      <div className={col}>
+        {interactive && finds && (
+          <p className={`flex items-center gap-1.5 rounded-full ${sky ? "bg-[#FFF1C9]" : "bg-gold/20"} px-3 py-1 text-[0.8em] font-bold text-[#7A3E00]`} data-end-finds="">
+            <svg viewBox="0 0 40 40" className="h-[1.4em] w-[1.4em] shrink-0" aria-hidden>
+              <BeeShape />
+            </svg>
+            <Swap lang={lang}>
+              {(l) =>
+                finds.found === 0
+                  ? dict[l].findLali.endingNone
+                  : finds.found >= finds.total
+                    ? dict[l].findLali.endingAll(finds.total)
+                    : dict[l].findLali.ending(finds.found, finds.total)
+              }
+            </Swap>
+          </p>
+        )}
+        {interactive && readAloud && readAloud.read > 0 && (
+          <p className="flex items-center gap-1.5 rounded-full bg-[#DDF5D9] px-3 py-1 text-[0.8em] font-bold text-[#13723F]" data-end-read-aloud={readAloud.read}>
+            <span aria-hidden className="tracking-[-0.2em]">
+              {"⭐".repeat(Math.min(5, readAloud.read))}
+            </span>
+            <Swap lang={lang}>{(l) => (readAloud.read >= readAloud.total ? dict[l].mic.readAll : dict[l].mic.readPages(readAloud.read))}</Swap>
+          </p>
+        )}
+        {interactive && (
+          <div className={`flex flex-wrap justify-center ${wide ? "gap-2 text-[15px]" : "gap-3 text-base"}`}>
+            <button type="button" className={`btn btn-plain ${canTryOther ? "choice-glow" : ""}`} onClick={onAgain} data-read-again="">
+              <Swap lang={lang}>{(l) => READER[l].readAgain}</Swap>
+            </button>
+            {!classroom && <StickersLink lang={lang} />}
+            <MoreStoriesLink lang={lang} href={classroom?.shelfHref} />
+            {!classroom && (
+              <ActivitiesLink
+                lang={lang}
+                storyId={storyId}
+                className={`self-center rounded-full px-2 py-1 text-[0.85em] font-bold underline decoration-2 underline-offset-4 ${sky ? "text-[var(--ink)] decoration-[var(--accent)]" : "text-blue hover:text-ink"}`}
+              />
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -556,15 +567,19 @@ function TextFace({
     return skyFor(leaf.panel, leaf.fit, sampled ?? fallbackEdges(story.color));
   }, [leaf, end, plate, picture, story.color, sampled]);
   const tones = sky && !end && !plate ? nameTones(story, words, lang, story.pages[page].en, named.nameAt) : [];
-  // A long page shrinks its words step by step until they fit the sky, never below the old card's size.
-  const fitKey = leaf ? `${leaf.panel.w}x${leaf.panel.h}:${leaf.font}:${page}:${name ?? ""}` : "";
-  const [fitted, setFitted] = useState({ key: fitKey, size: leaf?.font ?? fontSize });
-  if (fitted.key !== fitKey) setFitted({ key: fitKey, size: leaf?.font ?? fontSize });
-  const size = leaf && !end && !plate ? fitted.size : leaf ? leaf.minFont * (leaf.mode === "landscape" ? 1.05 : 1) : fontSize;
+  // A long page shrinks its words step by step until they fit the sky, never below the old card's
+  // size. The End keeps a steady size, except on a phone held sideways, where it may come down a
+  // little (its pills and buttons keep their own sizes) rather than scroll.
+  const start = !leaf ? fontSize : end || plate ? leaf.minFont * (leaf.mode === "landscape" ? 1.05 : 1) : leaf.font;
+  const floor = !leaf ? fontSize : end && leaf.short ? leaf.minFont * 0.9 : end || plate ? start : leaf.minFont;
+  const fitKey = leaf ? `${leaf.panel.w}x${leaf.panel.h}:${leaf.font}:${page}:${name ?? ""}:${end ? `${chosen?.length ?? 0}${live ? 1 : 0}${readAloud?.read ? 1 : 0}` : ""}` : "";
+  const [fitted, setFitted] = useState({ key: fitKey, size: start });
+  if (fitted.key !== fitKey) setFitted({ key: fitKey, size: start });
+  const size = fitted.size;
   const boxRef = useRef<HTMLDivElement>(null);
   const blockRef = useRef<HTMLDivElement>(null);
-  // Still too long at the smallest size (or The End on a phone held sideways): the words scroll.
-  // (Only then: a scrolling box clips the glow, which reaches past the words' edges.)
+  // Still too long at the smallest size: the words scroll. The glow then stays outside the
+  // scrolling box (a scrolling box would clip it), behind the whole of the words' area.
   const [scrolls, setScrolls] = useState(false);
   useLayoutEffect(() => {
     const el = boxRef.current;
@@ -573,12 +588,12 @@ function TextFace({
     const cs = getComputedStyle(el);
     const room = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 0.8 * size;
     const over = block.offsetHeight > room + 1;
-    if (over && !end && !plate && fitted.size > leaf.minFont) {
-      setFitted({ key: fitKey, size: Math.max(leaf.minFont, Math.floor(fitted.size * 0.92 * 10) / 10) });
+    if (over && fitted.size > floor) {
+      setFitted({ key: fitKey, size: Math.max(floor, Math.floor(fitted.size * 0.92 * 10) / 10) });
       return;
     }
     setScrolls(over);
-  }, [leaf, end, plate, fitKey, fitted, size]);
+  }, [leaf, fitKey, fitted, size, floor]);
 
   const body = end ? (
     <EndText
@@ -594,6 +609,7 @@ function TextFace({
       canTryOther={canTryOther}
       classroom={classroom}
       sky={sky}
+      wide={Boolean(leaf?.short)}
     />
   ) : plate ? (
     <BookplateText name={name ?? ""} lang={lang} sky={sky} />
@@ -739,7 +755,7 @@ function TextFace({
           )}
         </div>
       )}
-      {choice && <ChoicePrompt story={story} page={page} lang={lang} picked={choice.picked} />}
+      {choice && <ChoicePrompt story={story} page={page} lang={lang} picked={choice.picked} compact={leaf?.short} />}
     </>
   );
 
@@ -750,22 +766,26 @@ function TextFace({
     const side = leaf.kind === "side";
     const pad = leaf.mode === "portrait" ? (side ? "px-[1em] pt-[0.8em] lali-panel-portrait-pad" : "px-[1.1em]") : side ? "px-[0.6em]" : "";
     return (
-      <div
-        ref={boxRef}
-        className={`relative flex h-full w-full flex-col ${scrolls ? "overflow-y-auto overscroll-contain [scrollbar-width:none]" : ""} ${pad} ${sp.className}`}
-        style={{ ...sp.style, fontSize: size }}
-        data-words-panel={leaf.mode}
-        data-words-kind={leaf.kind}
-        data-words-font={size.toFixed(1)}
-        data-sky={look.dark ? "dark" : "light"}
-        data-words-scroll={scrolls ? "" : undefined}
-      >
-        <div className="min-h-[0.4em] flex-[1_1_0]" aria-hidden />
-        <div ref={blockRef} className="relative w-full shrink-0">
-          <SkyGlow />
-          <div className={`relative flex flex-col ${end || plate ? "" : "gap-[0.45em]"}`}>{body}</div>
+      <div className={`relative h-full w-full ${sp.className}`} style={{ ...sp.style, fontSize: size }}>
+        {/* Scrolling (too long even at the smallest size): the glow stays outside the scrolling
+            box, behind all of it, since a scrolling box would clip it. */}
+        {scrolls && <SkyGlow />}
+        <div
+          ref={boxRef}
+          className={`relative flex h-full w-full flex-col ${scrolls ? "overflow-y-auto overscroll-contain [scrollbar-width:none]" : ""} ${pad}`}
+          data-words-panel={leaf.mode}
+          data-words-kind={leaf.kind}
+          data-words-font={size.toFixed(1)}
+          data-sky={look.dark ? "dark" : "light"}
+          data-words-scroll={scrolls ? "" : undefined}
+        >
+          <div className="min-h-[0.4em] flex-[1_1_0]" aria-hidden />
+          <div ref={blockRef} className="relative w-full shrink-0">
+            {!scrolls && <SkyGlow />}
+            <div className={`relative flex flex-col ${end || plate ? "" : "gap-[0.45em]"}`}>{body}</div>
+          </div>
+          <div className="min-h-[0.4em] flex-[1.6_1_0]" aria-hidden />
         </div>
-        <div className="min-h-[0.4em] flex-[1.6_1_0]" aria-hidden />
       </div>
     );
   }
@@ -1074,9 +1094,13 @@ function Book({
   };
   const bleed = leaf ? bleedFor(leaf) : undefined;
   const sideBleed = sideLeaf ? bleedFor(sideLeaf) : undefined;
-  // The End's words need more room than a page's: upright, its picture gives some up.
-  const endLeaf = sideLeaf && portrait ? leafLayout(W, H, insets, "side", true) : sideLeaf;
+  // The End's words need more room than a page's: upright, its picture gives some up; on a phone
+  // held sideways they spread wide, in two columns.
+  const endLeaf = sideLeaf && (portrait || short) ? leafLayout(W, H, insets, "side", "roomy") : sideLeaf;
   const endBleed = endLeaf ? bleedFor(endLeaf) : undefined;
+  // A page with choices on a phone held sideways: the words leave a row for the choices.
+  const choiceLeaf = leaf && short ? leafLayout(W, H, insets, "sky", "choice") : leaf;
+  const choiceBleed = choiceLeaf ? bleedFor(choiceLeaf) : undefined;
 
   /* ----- the curl, applied straight to the DOM every frame ----- */
   const dims = useRef({ W: 0, H: 0, spread: true, full: false });
@@ -1696,14 +1720,15 @@ function Book({
         );
       };
       /** Which layout a page takes: a drawn page's words on its sky; the rest beside their picture. */
-      const bleedAt = (i: number, sky: Bleed, side: Bleed, ending: Bleed) => {
+      const bleedAt = (i: number, sky: Bleed, side: Bleed, ending: Bleed, choosing: Bleed) => {
         const idx = at(i);
         if (idx >= pagesInBook) return ending;
-        return idx >= 0 && story.scene && !story.pictures?.[idx] ? sky : side;
+        if (idx < 0 || !story.scene || story.pictures?.[idx]) return side;
+        return story.pages[idx].choices?.options.length ? choosing : sky;
       };
       const card = (i: number, isLive: boolean) =>
-        bleed && endBleed && sideBleed ? (
-          fullPage(i, isLive, bleedAt(i, bleed, sideBleed, endBleed))
+        bleed && endBleed && sideBleed && choiceBleed ? (
+          fullPage(i, isLive, bleedAt(i, bleed, sideBleed, endBleed, choiceBleed))
         ) : (
           <div className="flex h-full w-full flex-col overflow-hidden rounded-[22px] bg-paper">
             <div className="relative shrink-0" style={{ height: artH }}>

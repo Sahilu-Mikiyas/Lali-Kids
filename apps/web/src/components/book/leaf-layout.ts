@@ -21,6 +21,13 @@ import { fitScene, SCENE_H, SCENE_W, type Fit, type Rect } from "./bleed";
   words go at the right, like the right-hand page of a book (the next-page arrow keeps a lane at
   the screen's right edge); upright, the picture runs across the top and the words go below.
 
+  A phone held sideways (`short`) has little height, so two kinds of page get a layout of their own
+  there, so that nothing has to scroll (a scrolling box would clip the glow):
+    - a page with story choices ("sky", `need` "choice"): the words stop higher up, leaving one
+      row above the arrows and dots for the compact choice buttons;
+    - The End ("side", `need` "roomy"): a wide words area above the arrows and dots, its parts set
+      in two columns, and the picture keeps a narrower strip at the left.
+
   `inset`: the screen's safe-area insets (a notch, the home bar). The picture still runs under
   them, but the characters, the words and the buttons keep clear.
 */
@@ -57,6 +64,13 @@ export const WORDS_FLOOR = 186;
 const TOP_KEPT = { short: 40, normal: 60, wide: 100 };
 /** The words are this much bigger than the old card's, which is also the floor they shrink to. */
 const GROW = 1.5;
+/**
+ * A phone held sideways: the height of the compact choice buttons' row, for a page whose smallest
+ * words are `min` px (the buttons are 3.1em tall at that size, see ChoiceButtons, plus a little air).
+ */
+const choiceRow = (min: number) => Math.round(3.1 * Math.min(min, 19) + 14);
+/** A phone held sideways: the arrows and dots along the bottom (see .lali-dots-short). */
+const SHORT_NAV = 76;
 
 /** The old card's font size: the smallest the words may get. */
 function cardFont(w: number, h: number, landscape: boolean, short: boolean, inset: Insets) {
@@ -70,9 +84,11 @@ function cardFont(w: number, h: number, landscape: boolean, short: boolean, inse
 
 /**
  * `kind`: "sky" for a drawn story page, "side" for the rest (see the note at the top).
- * `roomy`: the page's words need more room than a story page's (The End, upright).
+ * `need`: "roomy" when the page's words need more room than a story page's (The End, upright or
+ * on a phone held sideways); "choice" for a page with story choices (changes only a phone held sideways).
  */
-export function leafLayout(W: number, H: number, inset: Insets = NO_INSET, kind: LeafKind = "sky", roomy = false): LeafLayout {
+export function leafLayout(W: number, H: number, inset: Insets = NO_INSET, kind: LeafKind = "sky", need: "roomy" | "choice" | null = null): LeafLayout {
+  const roomy = need === "roomy";
   const w = Math.max(1, W);
   const h = Math.max(1, H);
   const landscape = w / h >= 1.15;
@@ -80,6 +96,15 @@ export function leafLayout(W: number, H: number, inset: Insets = NO_INSET, kind:
   const min = cardFont(w, h, landscape, short, inset);
 
   if (kind === "side") {
+    if (landscape && short && roomy) {
+      // The End on a phone held sideways: wide, above the arrows and dots, in two columns.
+      const lane = 72 + inset.r;
+      const top = 58 + inset.t;
+      const pw = Math.round(Math.min(w - lane - inset.l - 170, Math.max(380, w * 0.64)));
+      const panel = { x: w - lane - pw, y: top, w: pw, h: Math.max(1, h - top - SHORT_NAV - inset.b) };
+      const region = { x: inset.l, y: 0, w: Math.max(1, panel.x - 6 - inset.l), h };
+      return { mode: "landscape", kind, panel, region, anchorY: 0.7, fit: fitScene(w, h, region, 0.7), font: min * 1.05, minFont: min, short, inset };
+    }
     if (landscape) {
       const margin = short ? 10 : clamp(16, w * 0.018, 32);
       // Room at the right edge for the next-page arrow (it fades away while the child reads).
@@ -104,7 +129,8 @@ export function leafLayout(W: number, H: number, inset: Insets = NO_INSET, kind:
     const s = Math.min(Math.max(w / SCENE_W, h / SCENE_H), h / (SCENE_H - kept), w / 300);
     const fit = { s, ox: (w - SCENE_W * s) / 2, oy: h - SCENE_H * s };
     const top = (short ? 56 : 72) + inset.t;
-    const floor = Math.max(top + 4 * min, fit.oy + WORDS_FLOOR * s);
+    // (a page with choices on a phone held sideways: the words stop above the choices' row)
+    const floor = Math.max(top + 4 * min, short && need === "choice" ? h - SHORT_NAV - inset.b - choiceRow(min) : fit.oy + WORDS_FLOOR * s);
     const margin = Math.max(short ? 16 : 28, w * 0.03);
     const pw = Math.round(Math.min(w - 2 * margin - inset.l - inset.r, font * 30));
     const panel = { x: Math.round(inset.l + (w - inset.l - inset.r - pw) / 2), y: top, w: pw, h: Math.round(floor - top) };

@@ -13,7 +13,7 @@ import { BleedScene, fallbackEdges, useEdges } from "../book/bleed";
 import { READER } from "../book/reader-words";
 import { SkyGlow, skyFor, skyProps, type Sky } from "../book/sky";
 import { nameTones } from "@/lib/story-names";
-import { Scene, SceneBody } from "../scenes";
+import { SceneBody } from "../scenes";
 
 /*
   The home page's scroll book: a short demo of a free story that you read by scrolling.
@@ -38,8 +38,9 @@ import { Scene, SceneBody } from "../scenes";
   scene's own sky and ground on to the edges (colours sampled from each page ahead of time,
   see book/bleed.tsx), so no bars show and the reader and this book look the same.
 
-  With reduced motion the stage is not used at all: <StillBook> shows the same pages as a
-  plain book with previous and next buttons (the switch is in CSS, so nothing jumps).
+  With reduced motion the stage is not used at all: <StillBook> shows the same pages, drawn the
+  same way (the picture to its edges, the words on its sky, the pitch card last), still, with
+  previous and next buttons (the switch is in CSS, so nothing jumps).
 */
 
 export type DemoPage = { n: number; en: string; am: string };
@@ -118,6 +119,7 @@ function Words({
   cardRef,
   head,
   foot,
+  still = false,
 }: {
   text: string;
   en: string;
@@ -126,9 +128,11 @@ function Words({
   lang: Lang;
   size: number;
   sky: Sky;
-  cardRef: (el: HTMLDivElement | null) => void;
+  cardRef?: (el: HTMLDivElement | null) => void;
   head: ReactNode;
   foot?: ReactNode;
+  /** The still book (reduced motion): every word lit, and the soft halo round each letter. */
+  still?: boolean;
 }) {
   const words = text.split(/\s+/).filter(Boolean);
   const tones = nameTones(cast, words, lang, en);
@@ -138,8 +142,8 @@ function Words({
       ref={cardRef}
       data-words={words.length}
       data-sky={sky.dark ? "dark" : "light"}
-      className={`home-sbook-card pointer-events-auto relative mx-auto w-full max-w-[30em] px-[0.4em] pt-[0.3em] ${sp.className} lali-sky-flat`}
-      style={{ ...sp.style, fontSize: size }}
+      className={`home-sbook-card pointer-events-auto relative mx-auto w-full max-w-[30em] px-[0.4em] pt-[0.3em] ${sp.className} ${still ? "" : "lali-sky-flat"}`}
+      style={{ ...sp.style, fontSize: size, ...(still ? { "--lit": words.length + 1 } : null) } as CSSProperties}
     >
       <SkyGlow />
       <div className="relative">
@@ -220,6 +224,31 @@ function Pitch({ lang, href, start }: { lang: Lang; href: string; start: string 
   );
 }
 
+/** The last page's card: the story's name, then the pitch. It stays a card (it is not the story). */
+function PitchCard({ story, lang, size, href, start, cardRef, lit = false }: { story: Story; lang: Lang; size: number; href: string; start: string; cardRef?: (el: HTMLDivElement | null) => void; lit?: boolean }) {
+  return (
+    <div
+      ref={cardRef}
+      data-words={PITCH_PARTS}
+      data-sbook-pitch=""
+      className="pointer-events-auto relative mx-auto w-full max-w-[54rem] rounded-[26px] bg-paper/95 px-[1.1em] pb-[0.9em] pt-[0.55em] text-paper-ink shadow-[0_14px_40px_-16px_rgba(27,42,78,.55)]"
+      style={{ fontSize: size, ...(lit ? { "--lit": PITCH_PARTS } : null) } as CSSProperties}
+    >
+      <p className="mb-[0.2em] text-[0.45em] font-bold text-paper-ink/55">{story.title[lang]}</p>
+      <Pitch lang={lang} href={href} start={start} />
+    </div>
+  );
+}
+
+/** The look of a page's words on its sky, worked out from the page's sky once (not on scroll frames). */
+function useWordsSky(story: Story, page: number, W: number, Hs: number, f: Frame) {
+  const edges = useEdges(story.scene, page);
+  return useMemo(
+    () => skyFor({ x: 0, y: 0, w: W, h: Math.min(Hs * 0.42, f.top + 170 * f.s) }, { s: f.s, ox: f.left, oy: f.top }, edges ?? fallbackEdges(story.color)),
+    [W, Hs, f, edges, story.color],
+  );
+}
+
 /**
  * How far the last page's card sits above the bottom: on narrower screens it spans the corners,
  * so it clears the Skip button (bottom left) and the music button (bottom right).
@@ -250,12 +279,7 @@ const Face = memo(function Face({ i, n, story, page, lang, W, H, Hs, href, start
   const size = wordSize(W, Hs, lang);
   const end = i >= n;
   const kind = story.scene;
-  // The look of the words: worked out from the page's sky once (not on scroll frames).
-  const edges = useEdges(kind, page?.n ?? 0);
-  const sky = useMemo(
-    () => skyFor({ x: 0, y: 0, w: W, h: Math.min(Hs * 0.42, f.top + 170 * f.s) }, { s: f.s, ox: f.left, oy: f.top }, edges ?? fallbackEdges(story.color)),
-    [W, Hs, f, edges, story.color],
-  );
+  const sky = useWordsSky(story, page?.n ?? 0, W, Hs, f);
   return (
     <div
       ref={(el) => faceRef(i, el)}
@@ -275,16 +299,7 @@ const Face = memo(function Face({ i, n, story, page, lang, W, H, Hs, href, start
       )}
       <div className="absolute inset-x-0 top-0 px-3 pt-3 sm:px-6 sm:pt-5" style={end ? { top: "auto", bottom: H - Hs + endLift(W) } : undefined}>
         {end ? (
-          <div
-            ref={(el) => cardRef(i, el)}
-            data-words={PITCH_PARTS}
-            data-sbook-pitch=""
-            className="pointer-events-auto relative mx-auto w-full max-w-[54rem] rounded-[26px] bg-paper/95 px-[1.1em] pb-[0.9em] pt-[0.55em] text-paper-ink shadow-[0_14px_40px_-16px_rgba(27,42,78,.55)]"
-            style={{ fontSize: size }}
-          >
-            <p className="mb-[0.2em] text-[0.45em] font-bold text-paper-ink/55">{story.title[lang]}</p>
-            <Pitch lang={lang} href={href} start={start} />
-          </div>
+          <PitchCard story={story} lang={lang} size={size} href={href} start={start} cardRef={(el) => cardRef(i, el)} />
         ) : (
           page && (
             <Words
@@ -641,7 +656,7 @@ export function ScrollBook({ story, pages, href, start }: { story: Story; pages:
   );
 }
 
-/* ---------- with reduced motion: a plain book ---------- */
+/* ---------- with reduced motion: the same book, still ---------- */
 
 export function StillBook({ story, pages, href, start }: { story: Story; pages: DemoPage[]; href: string; start: string }) {
   const t = useT();
@@ -649,34 +664,74 @@ export function StillBook({ story, pages, href, start }: { story: Story; pages: 
   const [i, setI] = useState(0);
   const n = pages.length;
   const end = i >= n;
-  const page = pages[i];
+  const page = pages[Math.min(i, n - 1)];
+  const cast = useMemo(() => ({ pages }), [pages]);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(0);
+  // Hidden (without reduced motion) it measures 0 and draws nothing; it is measured once it shows.
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const measure = () => setW(el.clientWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Upright screens get a taller page, so the words keep the sky above the picture.
+  const H = Math.round(W < 640 ? Math.min(W * 1.35, 600) : Math.min(W * 0.62, 640));
+  const f = useMemo(() => frame(W || 1, H || 1), [W, H]);
+  const sky = useWordsSky(story, page.n, W, H, f);
   return (
-    <div className="home-sbook-still mx-auto max-w-3xl px-4" data-still-book="">
-      <div className="overflow-hidden rounded-[26px] bg-paper shadow-[0_20px_50px_-24px_rgba(27,42,78,.55)]">
-        <div className="relative aspect-[4/3]" style={{ background: end ? "#141B45" : story.color }}>
-          {end ? <EndArt /> : story.scene && <Scene kind={story.scene} page={page.n} />}
-        </div>
-        <div className="space-y-3 p-5 sm:p-7" aria-live="polite">
-          <p className="flex justify-between text-sm font-bold text-paper-ink/55">
-            <span>{story.title[lang]}</span>
-            {!end && <span>{t.home.try.pageOf(i + 1, n)}</span>}
-          </p>
-          {end ? (
-            <div className="text-[20px] text-paper-ink sm:text-[26px]" style={{ "--lit": PITCH_PARTS } as CSSProperties} data-sbook-pitch="">
-              <Pitch lang={lang} href={href} start={start} />
-            </div>
+    <div className="home-sbook-still mx-auto max-w-5xl px-4" data-still-book="">
+      <div
+        ref={boxRef}
+        className="relative overflow-hidden rounded-[26px] shadow-[0_20px_50px_-24px_rgba(27,42,78,.55)]"
+        style={{ background: end ? "#141B45" : story.color, minHeight: H || undefined }}
+        data-still-page={end ? "end" : i}
+        aria-live="polite"
+      >
+        {W > 0 &&
+          (end ? (
+            <>
+              <div className="absolute inset-0">
+                <EndArt />
+              </div>
+              {/* The pitch card sits low on the night sky; on a narrow screen the page grows to hold it. */}
+              <div className="relative flex flex-col justify-end px-3 pb-3 sm:px-6 sm:pb-5" style={{ minHeight: H, paddingTop: Math.round(H * 0.3) }}>
+                <PitchCard story={story} lang={lang} size={wordSize(W, H, lang)} href={href} start={start} lit />
+              </div>
+            </>
           ) : (
-            <p className={`${lang === "am" ? "font-ethiopic" : "font-body"} text-xl font-bold leading-relaxed text-paper-ink sm:text-2xl`}>{page[lang]}</p>
-          )}
-          <div className="flex items-center justify-between pt-2">
-            <button type="button" className="btn btn-plain !px-4 !py-2 !text-base disabled:opacity-40" disabled={i === 0} onClick={() => setI(i - 1)}>
-              ← {t.home.try.prev}
-            </button>
-            <button type="button" className="btn btn-primary !px-4 !py-2 !text-base disabled:opacity-40" disabled={end} onClick={() => setI(i + 1)}>
-              {t.home.try.next} →
-            </button>
-          </div>
-        </div>
+            <>
+              <Picture f={f} W={W} H={H} story={story} page={page.n} />
+              <div className="absolute inset-x-0 top-0 px-3 pt-3 sm:px-6 sm:pt-5">
+                <Words
+                  text={page[lang]}
+                  en={page.en}
+                  cast={cast}
+                  lang={lang}
+                  size={skySize(W, H)}
+                  sky={sky}
+                  still
+                  head={
+                    <>
+                      <span className="truncate">{story.title[lang]}</span>
+                      <span className="shrink-0 tabular-nums">{t.home.try.pageOf(i + 1, n)}</span>
+                    </>
+                  }
+                />
+              </div>
+            </>
+          ))}
+      </div>
+      <div className="flex items-center justify-between pt-4">
+        <button type="button" className="btn btn-plain !px-4 !py-2 !text-base disabled:opacity-40" disabled={i === 0} onClick={() => setI(i - 1)}>
+          ← {t.home.try.prev}
+        </button>
+        <button type="button" className="btn btn-primary !px-4 !py-2 !text-base disabled:opacity-40" disabled={end} onClick={() => setI(i + 1)}>
+          {t.home.try.next} →
+        </button>
       </div>
     </div>
   );
