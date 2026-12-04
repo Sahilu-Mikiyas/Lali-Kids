@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "story-hand",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "The Story Hand", am: "የታሪክ እጅ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

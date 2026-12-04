@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "ayans-shop-labels",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Two Letters, One Sound", am: "ሁለት ፊደሎች፣ አንድ ድምፅ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

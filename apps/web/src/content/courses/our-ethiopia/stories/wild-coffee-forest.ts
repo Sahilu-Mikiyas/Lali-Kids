@@ -26,7 +26,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Tall Trees, Little Coffee", am: "ረጃጅም ዛፎች፣ ትንሽ ቡና" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3A7A42",

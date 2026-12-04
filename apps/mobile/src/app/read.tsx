@@ -24,6 +24,9 @@ const CATEGORY_COLOR: Record<string, string> = {
   Values: '#D63B72',
   English: '#0E8C80',
   Fidel: '#7A4FD1',
+  Science: '#0A6A61',
+  Health: '#B83826',
+  Culture: '#141B45',
 };
 
 function openStory(story: ShelfStory) {

@@ -25,7 +25,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Haben Counts the Walia", am: "ሐበን ዋልያዎችን ቆጠረች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#6E7E60",

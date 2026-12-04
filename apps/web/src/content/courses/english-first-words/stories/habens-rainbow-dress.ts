@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "habens-rainbow-dress",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Haben's Rainbow Dress", am: "የሐበን የቀስተ ደመና ቀሚስ" },
   category: "English",
   ageBands: ["3-5", "6-7"],

@@ -16,7 +16,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "habens-word-tree",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "The Word Tree", am: "የቃላት ዛፍ" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

@@ -20,7 +20,7 @@ const story: Story = {
   id: "harar-hyenas",
   pack: "story",
   title: { en: "The Night Visitors of Harar", am: "የሐረር የሌሊት እንግዶች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7"],
   isFree: false,
   color: "#1F7A8C",

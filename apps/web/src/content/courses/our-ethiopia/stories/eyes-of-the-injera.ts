@@ -25,7 +25,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Where Are the Eyes?", am: "ዓይኖቹ የት ናቸው?" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C9A24A",

@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "a-poem-for-grandma",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "A Poem for Grandma", am: "ለአያቴ ግጥም" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Jelly in the Pond", am: "በኩሬው ውስጥ ያለው ዝልግልግ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E8A9A",

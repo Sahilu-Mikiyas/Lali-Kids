@@ -24,7 +24,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Hawi's Rainbow", am: "የሀዊ ቀስተ ደመና" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#8A5AB8",

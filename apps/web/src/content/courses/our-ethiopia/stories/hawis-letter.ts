@@ -28,7 +28,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Hawi's Letter", am: "የሀዊ ደብዳቤ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#5A5AC8",

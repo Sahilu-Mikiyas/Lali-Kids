@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Haben's Bones", am: "የሐበን አጥንቶች" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#4A6FA8",

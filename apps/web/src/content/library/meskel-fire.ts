@@ -18,7 +18,7 @@ const story: Story = {
   id: "meskel-fire",
   pack: "story",
   title: { en: "Meskel Fire", am: "የመስቀል ደመራ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["3-5", "6-7"],
   isFree: true,
   color: "#E8862A",

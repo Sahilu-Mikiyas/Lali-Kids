@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "two-clocks",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Two Ways to Tell the Time", am: "ሰዓትን በሁለት መንገድ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

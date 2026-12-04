@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugu-goes-shopping",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Gugu Goes Shopping", am: "ጉጉ ሊገበይ ሄደ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

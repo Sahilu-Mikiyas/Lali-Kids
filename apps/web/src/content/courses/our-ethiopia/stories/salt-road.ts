@@ -28,7 +28,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Haben and the Salt Road", am: "ሐበንና የጨው መንገድ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C9862E",

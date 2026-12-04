@@ -25,7 +25,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Three Bean Jars", am: "ሦስቱ የባቄላ ብልቃጦች" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3E9B5A",

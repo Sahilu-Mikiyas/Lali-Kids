@@ -19,7 +19,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Haben's Sneezy Week", am: "የሐበን የማስነጠስ ሳምንት" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#8A6BC0",

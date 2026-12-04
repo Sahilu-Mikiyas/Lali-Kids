@@ -18,7 +18,7 @@ const story: Story = {
   id: "ashenda-song",
   pack: "story",
   title: { en: "Ashenda's Song", am: "የአሸንዳ ዘፈን" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#7FB848",

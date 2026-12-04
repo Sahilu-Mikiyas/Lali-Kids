@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "big-letter-little-dot",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Big Letter, Little Dot", am: "ትልቅ ፊደል፣ ትንሽ ነጥብ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

@@ -17,6 +17,20 @@ const TAG: Record<Story["category"], string> = {
   Values: "bg-berry",
   English: "bg-teal",
   Fidel: "bg-gold-deep",
+  Science: "bg-teal-deep",
+  Health: "bg-coral-deep",
+  Culture: "bg-night",
+};
+
+const TAG_AM: Record<Story["category"], string> = {
+  Bedtime: "የመኝታ",
+  Maths: "ሒሳብ",
+  Values: "እሴቶች",
+  English: "እንግሊዝኛ",
+  Fidel: "ፊደል",
+  Science: "ሳይንስ",
+  Health: "ጤና",
+  Culture: "ባህል",
 };
 
 /** A book on the shelf that tilts toward the pointer and opens when tapped. */
@@ -80,7 +94,7 @@ export function BookCard({ story, index = 0, href, menu = true }: { story: Story
         </motion.div>
         <div className="mt-3 flex items-center gap-2 text-sm font-bold text-muted">
           <PackIcon pack={pack} size={22} />
-          <span className={`rounded-full px-2.5 py-0.5 text-xs text-white ${TAG[story.category]}`}>{story.category}</span>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs text-white ${TAG[story.category] ?? "bg-berry"}`}>{am ? (TAG_AM[story.category] ?? story.category) : story.category}</span>
           {t.shelf.ages(agesLabel(story.ageBands))}
           <span className="ml-auto text-coral opacity-0 transition-opacity group-hover:opacity-100">{story.locked ? (am ? "ክፈት →" : "Unlock →") : am ? "አንብብ →" : "Open →"}</span>
         </div>

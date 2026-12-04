@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "tsehays-tricky-notes",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "The Tricky Notes", am: "አታላዮቹ ማስታወሻዎች" },
   category: "English",
   ageBands: ["6-7", "8-9"],

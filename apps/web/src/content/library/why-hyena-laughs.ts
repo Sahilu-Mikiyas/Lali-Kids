@@ -19,7 +19,7 @@ const story: Story = {
   id: "why-hyena-laughs",
   pack: "story",
   title: { en: "Why the Hyena Laughs", am: "ጅብ ለምን ይስቃል?" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#B9784A",

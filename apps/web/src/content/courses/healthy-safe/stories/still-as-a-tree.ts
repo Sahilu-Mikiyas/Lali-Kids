@@ -19,7 +19,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Still as a Tree", am: "እንደ ዛፍ ጸጥ" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#6A8A3A",

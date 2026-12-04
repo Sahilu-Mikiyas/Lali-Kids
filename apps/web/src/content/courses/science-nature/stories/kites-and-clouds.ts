@@ -25,7 +25,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Kites and Clouds", am: "ካይትና ደመና" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#5BA0D8",

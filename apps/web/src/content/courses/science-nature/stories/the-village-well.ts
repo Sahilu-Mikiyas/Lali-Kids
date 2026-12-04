@@ -24,7 +24,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Village Well", am: "የመንደሩ ጉድጓድ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#6A7A4A",

@@ -22,7 +22,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "hawis-sports-day",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Hawi's Sports Day", am: "Hawi's Sports Day፦ የሀዊ የስፖርት ቀን" },
   category: "English",
   ageBands: ["6-7", "8-9"],

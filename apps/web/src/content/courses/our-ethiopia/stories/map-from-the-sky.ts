@@ -28,7 +28,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Map from the Sky", am: "ከሰማይ የታየው ካርታ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2F8A5A",

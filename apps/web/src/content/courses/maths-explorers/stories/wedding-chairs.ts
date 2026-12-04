@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "wedding-chairs",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Chairs for the Wedding", am: "ለሠርጉ ወንበሮች" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

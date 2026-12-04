@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "market-piles",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Piles of Five", am: "አምስት አምስት ክምር" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

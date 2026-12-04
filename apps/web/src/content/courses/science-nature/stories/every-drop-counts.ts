@@ -24,7 +24,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Every Drop Counts", am: "እያንዳንዷ ጠብታ ትቆጠራለች" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E9ABF",

@@ -16,7 +16,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "tsehays-smooth-reading",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Smooth as a River", am: "እንደ ወንዝ ለስላሳ" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

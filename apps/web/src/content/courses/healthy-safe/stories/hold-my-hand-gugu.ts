@@ -18,7 +18,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Hold My Hand, Gugu!", am: "ጉጉ፣ እጄን ያዝ!" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#2E9A8A",

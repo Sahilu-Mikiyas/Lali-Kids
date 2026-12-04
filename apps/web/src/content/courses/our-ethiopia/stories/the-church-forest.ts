@@ -27,7 +27,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Island of Trees", am: "የዛፎች ደሴት" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E6A3A",

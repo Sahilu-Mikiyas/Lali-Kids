@@ -23,7 +23,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Krar Sings", am: "ክራሩ ይዘምራል" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#9A5A2A",

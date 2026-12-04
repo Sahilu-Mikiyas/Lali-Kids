@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "mirror-wings",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Mirror Wings", am: "የመስታወት ክንፎች" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

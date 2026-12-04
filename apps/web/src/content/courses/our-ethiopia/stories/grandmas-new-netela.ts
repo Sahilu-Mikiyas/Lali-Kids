@@ -28,7 +28,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Grandma's New Netela", am: "የአያቴ አዲስ ነጠላ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E9A8A",

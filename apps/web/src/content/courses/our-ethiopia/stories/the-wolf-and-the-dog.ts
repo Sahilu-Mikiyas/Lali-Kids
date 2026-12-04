@@ -28,7 +28,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Boji's Brave Day", am: "የቦጂ የጀግንነት ቀን" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C9622B",

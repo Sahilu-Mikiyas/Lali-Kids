@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "postcard-from-tana",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "A Postcard from Lake Tana", am: "ከጣና ሐይቅ የተላከ ፖስት ካርድ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

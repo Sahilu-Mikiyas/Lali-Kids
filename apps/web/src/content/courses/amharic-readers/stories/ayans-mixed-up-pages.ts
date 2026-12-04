@@ -16,7 +16,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "ayans-mixed-up-pages",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Ayan's Mixed-Up Pages", am: "የአያን የተደበላለቁ ገጾች" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

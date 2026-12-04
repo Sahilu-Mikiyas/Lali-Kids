@@ -7,7 +7,7 @@ export type StoryPage = Record<Lang, string>;
 export type Story = {
   id: string;
   title: Record<Lang, string>;
-  category: 'Bedtime' | 'Maths' | 'Values' | 'English';
+  category: 'Bedtime' | 'Maths' | 'Values' | 'English' | 'Fidel' | 'Science' | 'Health' | 'Culture';
   ages: string;
   ageBands: AgeBand[];
   color: string;

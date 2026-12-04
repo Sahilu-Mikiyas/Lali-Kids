@@ -22,7 +22,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Is It Alive?", am: "ሕያው ነው?" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E9A5A",

@@ -30,7 +30,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Waiting for the Eid Moon", am: "የዒድ ጨረቃን ስንጠብቅ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3A4FB0",

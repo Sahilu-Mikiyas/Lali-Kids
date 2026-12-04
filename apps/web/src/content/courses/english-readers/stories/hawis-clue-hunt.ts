@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "hawis-clue-hunt",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Read the Clue!", am: "ፍንጩን አንብቡ!" },
   category: "English",
   ageBands: ["6-7", "8-9"],

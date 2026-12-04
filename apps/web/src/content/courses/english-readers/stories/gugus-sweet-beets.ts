@@ -23,7 +23,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugus-sweet-beets",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Three Sweet Beets", am: "ሦስት ጣፋጭ ቀይ ሥሮች" },
   category: "English",
   ageBands: ["6-7", "8-9"],

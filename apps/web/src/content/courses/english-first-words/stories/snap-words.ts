@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "snap-words",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Snap Words", am: "Snap Words፦ ቅጭ ቃላት" },
   category: "English",
   ageBands: ["3-5", "6-7"],

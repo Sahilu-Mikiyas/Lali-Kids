@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "count-them-home",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Count Them Home!", am: "Count Them Home! ቆጥረን እናስገባቸው!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

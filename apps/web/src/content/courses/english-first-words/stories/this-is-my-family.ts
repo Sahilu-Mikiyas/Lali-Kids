@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "this-is-my-family",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "This Is My Family", am: "This Is My Family፦ ይህ ቤተሰቤ ነው" },
   category: "English",
   ageBands: ["3-5", "6-7"],

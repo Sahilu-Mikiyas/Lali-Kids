@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Leaky Basket", am: "የሚያፈሰው ቅርጫት" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#B8643A",

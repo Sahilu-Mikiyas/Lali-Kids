@@ -18,7 +18,7 @@ const story: Story = {
   id: "genna-game",
   pack: "story",
   title: { en: "The Genna Game", am: "የገና ጨዋታ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2F8A5A",

@@ -18,7 +18,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Ask Before You Go", am: "ከመሄድ በፊት ጠይቅ" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#B85A8A",

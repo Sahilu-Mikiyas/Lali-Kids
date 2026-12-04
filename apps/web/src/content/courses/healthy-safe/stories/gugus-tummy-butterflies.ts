@@ -20,7 +20,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Gugu's Tummy Butterflies", am: "የጉጉ የሆድ ቢራቢሮዎች" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#C2569A",

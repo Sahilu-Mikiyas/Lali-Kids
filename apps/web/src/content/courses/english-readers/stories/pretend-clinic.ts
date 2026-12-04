@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "pretend-clinic",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Doctor Anbessa", am: "ዶክተር አንበሳ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

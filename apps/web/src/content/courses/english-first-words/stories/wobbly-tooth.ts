@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "wobbly-tooth",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Tsehay's Wobbly Tooth", am: "የፀሐይ የሚነቃነቅ ጥርስ" },
   category: "English",
   ageBands: ["3-5", "6-7"],

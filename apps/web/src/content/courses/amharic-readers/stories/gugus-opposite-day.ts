@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugus-opposite-day",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Gugu's Opposite Day", am: "የጉጉ የተቃራኒ ቀን" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

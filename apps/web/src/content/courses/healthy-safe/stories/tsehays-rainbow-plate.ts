@@ -21,7 +21,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Tsehay's Rainbow Plate", am: "የፀሐይ የቀስተ ደመና ሳሕን" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#E2763A",

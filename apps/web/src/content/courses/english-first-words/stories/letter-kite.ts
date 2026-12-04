@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "letter-kite",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "The K-L-M Kite", am: "የK-L-M ካይት" },
   category: "English",
   ageBands: ["3-5", "6-7"],

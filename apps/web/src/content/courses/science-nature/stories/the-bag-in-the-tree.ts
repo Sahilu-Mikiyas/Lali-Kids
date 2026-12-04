@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Bag in the Tree", am: "በዛፉ ላይ ያለው ፌስታል" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2E9A5A",

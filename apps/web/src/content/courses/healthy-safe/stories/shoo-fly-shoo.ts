@@ -21,7 +21,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Shoo, Fly, Shoo!", am: "ሂድ ዝንብ ሂድ!" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#4E9A4A",

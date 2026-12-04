@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "move-ox-move",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Move, Ox, Move!", am: "Move, Ox, Move! ተነሣ፣ በሬ!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "tolosas-riddles",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Grandpa Tolosa's Riddles", am: "የአባ ቶሎሳ እንቆቅልሾች" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

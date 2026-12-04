@@ -13,7 +13,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "fill-ten-first",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Fill the Ten First", am: "መጀመሪያ አሥሩን ሙሉ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

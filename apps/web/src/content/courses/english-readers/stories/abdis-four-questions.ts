@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "abdis-four-questions",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Abdi's Four Questions", am: "የአብዲ አራት ጥያቄዎች" },
   category: "English",
   ageBands: ["6-7", "8-9"],

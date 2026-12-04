@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "grandmas-riddle-night",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Riddle Night", am: "የእንቆቅልሽ ምሽት" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

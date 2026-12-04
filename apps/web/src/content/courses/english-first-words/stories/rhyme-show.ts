@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "rhyme-show",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Gugu's Rhyme Show", am: "የጉጉ የግጥም ትርዒት" },
   category: "English",
   ageBands: ["3-5", "6-7"],

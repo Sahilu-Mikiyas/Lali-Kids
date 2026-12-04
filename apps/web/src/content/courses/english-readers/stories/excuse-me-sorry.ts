@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "excuse-me-sorry",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Excuse Me or Sorry?", am: "Excuse Me ወይስ Sorry?" },
   category: "English",
   ageBands: ["6-7", "8-9"],

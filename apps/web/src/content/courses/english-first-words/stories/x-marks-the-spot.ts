@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "x-marks-the-spot",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "X Marks the Spot", am: "X ቦታውን ያሳያል" },
   category: "English",
   ageBands: ["3-5", "6-7"],

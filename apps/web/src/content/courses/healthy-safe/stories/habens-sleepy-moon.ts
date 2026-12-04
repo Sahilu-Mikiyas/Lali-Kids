@@ -21,7 +21,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Haben and the Sleepy Moon", am: "ሐበንና እንቅልፋሟ ጨረቃ" },
-  category: "Bedtime",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#4A4F9E",

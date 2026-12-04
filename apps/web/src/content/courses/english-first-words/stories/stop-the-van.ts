@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "stop-the-van",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Stop, Van, Stop!", am: "Stop, Van, Stop! ቁም፣ ቫን!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

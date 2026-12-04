@@ -17,7 +17,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "The Well Has a Lid", am: "ጉድጓዱ ክዳን አለው" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#2F6FB0",

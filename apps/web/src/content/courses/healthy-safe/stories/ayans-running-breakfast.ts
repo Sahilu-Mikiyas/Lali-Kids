@@ -17,7 +17,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Ayan's Running Breakfast", am: "የአያን የሩጫ ቁርስ" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#E2A23A",

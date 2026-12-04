@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "coffee-steps",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "First, Next, Then, Last", am: "መጀመሪያ፣ ቀጥሎ፣ ከዚያ፣ በመጨረሻ" },
   category: "English",
   ageBands: ["6-7", "8-9"],

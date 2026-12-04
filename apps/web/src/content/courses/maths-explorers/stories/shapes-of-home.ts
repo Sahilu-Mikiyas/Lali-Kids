@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "shapes-of-home",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Shapes in the Village", am: "በመንደሩ ያሉ ቅርጾች" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

@@ -18,7 +18,7 @@ const story: Story = {
   id: "timket-river",
   pack: "story",
   title: { en: "Timket by the River", am: "ጥምቀት በወንዝ ዳር" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3E8FD0",

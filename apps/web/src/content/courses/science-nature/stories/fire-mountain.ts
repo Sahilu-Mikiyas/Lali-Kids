@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Mountain with Fire Inside", am: "ውስጡ እሳት ያለበት ተራራ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C9402A",

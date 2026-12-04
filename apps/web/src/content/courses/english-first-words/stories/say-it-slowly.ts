@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "say-it-slowly",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Grandma Says It Slowly", am: "አያቴ ቀስ ብላ ትናገራለች" },
   category: "English",
   ageBands: ["3-5", "6-7"],

@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "fruit-vote",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "The Fruit Vote", am: "የፍራፍሬ ምርጫ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

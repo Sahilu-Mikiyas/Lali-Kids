@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "change-from-100",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Change from 100 Birr", am: "ከ100 ብር መልስ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

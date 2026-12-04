@@ -30,8 +30,8 @@ export type StoryPage = Record<Lang, string> & { choices?: StoryChoice; next?: n
 export type AgeBand = '3-5' | '6-7' | '8-9';
 export const AGE_BANDS: AgeBand[] = ['3-5', '6-7', '8-9'];
 
-export type Category = 'Bedtime' | 'Maths' | 'Values' | 'English' | 'Fidel';
-export const CATEGORIES: Category[] = ['Bedtime', 'Maths', 'Values', 'English', 'Fidel'];
+export type Category = 'Bedtime' | 'Maths' | 'Values' | 'English' | 'Fidel' | 'Science' | 'Health' | 'Culture';
+export const CATEGORIES: Category[] = ['Bedtime', 'Maths', 'Values', 'English', 'Fidel', 'Science', 'Health', 'Culture'];
 
 export type Story = {
   id: string;
@@ -678,7 +678,7 @@ const LAUNCH: Story[] = [
     // the bird sound ጪው (pages 8–14), "crackled" (እስኪንጣጡ, page 13) and the refrain's rhythm.
     id: 'coffee-mystery',
     title: { en: 'The Great Coffee Bean Mystery', am: 'የቡና ፍሬዎቹ ታላቅ ምስጢር' },
-    category: 'Values',
+    category: 'Culture',
     ageBands: ['6-7', '8-9'],
     isFree: false,
     color: '#8A4B2A',
@@ -772,7 +772,7 @@ const LAUNCH: Story[] = [
     // the respectful forms for the priest (pages 8–11), ጠቅ for "tap" (page 5) and the refrain.
     id: 'lali-lalibela',
     title: { en: 'Lali Visits Lalibela', am: 'ላሊ ላሊበላን ጎበኘች' },
-    category: 'Values',
+    category: 'Culture',
     ageBands: ['6-7', '8-9'],
     isFree: false,
     color: '#B4533A',

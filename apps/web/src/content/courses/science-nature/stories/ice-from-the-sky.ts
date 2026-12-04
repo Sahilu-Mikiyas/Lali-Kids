@@ -31,7 +31,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Ice from the Sky", am: "ከሰማይ የወረደው በረዶ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3A8AD8",

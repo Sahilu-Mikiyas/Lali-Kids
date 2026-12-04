@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "and-but-chain",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "The And-But Chain", am: "የand እና የbut ሰንሰለት" },
   category: "English",
   ageBands: ["6-7", "8-9"],

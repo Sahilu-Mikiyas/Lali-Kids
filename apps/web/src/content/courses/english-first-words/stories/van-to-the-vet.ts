@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "van-to-the-vet",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "The Van to the Vet", am: "በቫን ወደ እንስሳት ሐኪም" },
   category: "English",
   ageBands: ["3-5", "6-7"],

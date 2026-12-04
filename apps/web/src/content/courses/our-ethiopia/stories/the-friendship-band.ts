@@ -26,7 +26,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Friendship Band", am: "የጓደኝነት ባንድ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#7A3FA0",

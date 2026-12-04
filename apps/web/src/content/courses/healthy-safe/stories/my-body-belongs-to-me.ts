@@ -26,7 +26,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "My Body Belongs to Me", am: "ሰውነቴ የራሴ ነው" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#D9603A",

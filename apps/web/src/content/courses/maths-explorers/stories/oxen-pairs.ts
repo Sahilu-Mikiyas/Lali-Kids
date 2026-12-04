@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "oxen-pairs",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Two by Two to the Field", am: "ሁለት ሁለት ሆነው ወደ እርሻ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

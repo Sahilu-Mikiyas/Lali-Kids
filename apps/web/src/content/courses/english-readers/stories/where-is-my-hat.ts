@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "where-is-my-hat",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Where Is My Hat?", am: "Where Is My Hat? ኮፍያዬ የት ነው?" },
   category: "English",
   ageBands: ["6-7", "8-9"],

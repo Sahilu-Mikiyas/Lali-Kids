@@ -17,7 +17,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Abdi at the Health Post", am: "አብዲ በጤና ኬላ" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#2E9A8A",

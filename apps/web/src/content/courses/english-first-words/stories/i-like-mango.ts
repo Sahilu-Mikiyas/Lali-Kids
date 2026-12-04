@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "i-like-mango",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "I Like Mango!", am: "I Like Mango! ማንጎ እወዳለሁ!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

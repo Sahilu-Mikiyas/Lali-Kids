@@ -18,7 +18,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Dawit's Vaccine Day", am: "የዳዊት የክትባት ቀን" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#3A8A5A",

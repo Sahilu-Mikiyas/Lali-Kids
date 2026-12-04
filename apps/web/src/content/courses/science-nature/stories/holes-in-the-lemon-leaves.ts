@@ -26,7 +26,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Who Ate the Lemon Leaves?", am: "የሎሚውን ቅጠሎች ማን በላቸው?" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#D89A1E",

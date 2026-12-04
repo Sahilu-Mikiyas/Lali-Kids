@@ -22,7 +22,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Where Did the Puddle Go?", am: "ኩሬው የት ሄደ?" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#3A8AD8",

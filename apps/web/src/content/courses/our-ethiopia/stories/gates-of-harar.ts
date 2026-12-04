@@ -27,7 +27,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Ayan and the Gates of Harar", am: "አያንና የሐረር በሮች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#5BB8E8",

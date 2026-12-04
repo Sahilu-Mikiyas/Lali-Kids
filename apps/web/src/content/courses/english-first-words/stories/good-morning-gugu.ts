@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "good-morning-gugu",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Good Morning, Gugu!", am: "Good Morning, ጉጉ!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

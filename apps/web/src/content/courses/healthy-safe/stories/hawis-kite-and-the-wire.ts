@@ -17,7 +17,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Hawi's Kite and the Wire", am: "የሀዊ ካይትና ሽቦው" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#3A8FC0",

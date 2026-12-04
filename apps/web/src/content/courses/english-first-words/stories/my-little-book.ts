@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "my-little-book",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Anbessa Reads Alone", am: "አንበሳ ብቻውን ያነባል" },
   category: "English",
   ageBands: ["3-5", "6-7"],

@@ -23,7 +23,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "The Go-Cart", am: "የእንጨት ጋሪው" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#D86A2A",

@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugus-diary",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Gugu's Diary", am: "የጉጉ ማስታወሻ ደብተር" },
   category: "English",
   ageBands: ["6-7", "8-9"],

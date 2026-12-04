@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "float-boat-float",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Float, Boat, Float!", am: "ተንሳፈፊ፣ ጀልባ፣ ተንሳፈፊ!" },
   category: "English",
   ageBands: ["6-7", "8-9"],

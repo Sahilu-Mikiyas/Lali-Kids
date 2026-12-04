@@ -14,7 +14,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "three-rounds",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Three Rounds of Coffee", am: "ሦስት ዙር ቡና" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

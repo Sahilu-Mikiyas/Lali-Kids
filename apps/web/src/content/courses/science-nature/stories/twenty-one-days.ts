@@ -27,7 +27,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Twenty-One Days", am: "ሃያ አንድ ቀናት" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#E08A2A",

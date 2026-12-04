@@ -18,7 +18,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Abdi's One-Bucket Bath", am: "የአብዲ የአንድ ባልዲ ገላ" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#D9893A",

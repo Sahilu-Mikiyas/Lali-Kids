@@ -25,7 +25,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Smoking Water", am: "የሚጤሰው ውሃ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#2F7FC0",

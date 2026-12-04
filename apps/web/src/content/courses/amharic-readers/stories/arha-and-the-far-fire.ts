@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "arha-and-the-far-fire",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "The Fire on the Mountain", am: "በተራራው ላይ ያለው እሳት" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

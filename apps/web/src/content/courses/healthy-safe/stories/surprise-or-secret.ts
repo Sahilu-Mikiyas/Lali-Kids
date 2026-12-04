@@ -22,7 +22,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Surprise or Secret?", am: "ድንገቴ ወይስ ሚስጥር?" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#3A7FC0",

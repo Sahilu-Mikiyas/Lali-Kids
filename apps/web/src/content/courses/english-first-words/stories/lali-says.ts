@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "lali-says",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Lali Says, Touch Your Nose!", am: "Lali Says፦ አፍንጫችሁን ንኩ!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

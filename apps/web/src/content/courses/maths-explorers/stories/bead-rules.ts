@@ -14,7 +14,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "bead-rules",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Hawi's Bead Rule", am: "የሀዊ የዶቃ ሕግ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

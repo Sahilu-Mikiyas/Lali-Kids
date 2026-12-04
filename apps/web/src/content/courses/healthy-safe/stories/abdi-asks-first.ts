@@ -17,7 +17,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Abdi Asks First", am: "አብዲ መጀመሪያ ይጠይቃል" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#D9893A",

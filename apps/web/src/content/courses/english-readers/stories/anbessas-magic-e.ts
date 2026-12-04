@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "anbessas-magic-e",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Anbessa and the Magic E", am: "አንበሳና አስማተኛዋ e" },
   category: "English",
   ageBands: ["6-7", "8-9"],

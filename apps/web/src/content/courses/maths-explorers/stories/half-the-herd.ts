@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "half-the-herd",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Half the Herd", am: "የመንጋው ግማሽ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

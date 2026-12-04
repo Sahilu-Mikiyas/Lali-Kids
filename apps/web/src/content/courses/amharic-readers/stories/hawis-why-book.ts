@@ -23,7 +23,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "hawis-why-book",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Hawi's Why Book", am: "የሀዊ «ለምን?» መጽሐፍ" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

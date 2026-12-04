@@ -25,7 +25,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "Many Hellos", am: "ብዙ ሰላምታዎች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#D9573A",

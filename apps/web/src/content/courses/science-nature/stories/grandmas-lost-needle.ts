@@ -24,7 +24,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Grandma's Lost Needle", am: "የአያቴ የጠፋ መርፌ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C2363A",

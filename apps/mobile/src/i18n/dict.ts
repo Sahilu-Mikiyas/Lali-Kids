@@ -26,7 +26,7 @@ const en = {
     switchLabel: 'Switch Lali to Amharic',
   },
   tabs: { stories: 'Stories', books: 'Books', games: 'Games' },
-  categories: { Bedtime: 'Bedtime', Maths: 'Maths', Values: 'Values', English: 'English', Fidel: 'Fidel' } as Record<string, string>,
+  categories: { Bedtime: 'Bedtime', Maths: 'Maths', Values: 'Values', English: 'English', Fidel: 'Fidel', Science: 'Science', Health: 'Health', Culture: 'Culture' } as Record<string, string>,
   shelf: {
     tonight: 'Tonight’s story',
     letsRead: 'Let’s read!',
@@ -288,7 +288,7 @@ const am: Dict = {
     switchLabel: 'ላሊን ወደ እንግሊዝኛ ቀይር',
   },
   tabs: { stories: 'ተረቶች', books: 'መጻሕፍት', games: 'ጨዋታዎች' },
-  categories: { Bedtime: 'የመኝታ', Maths: 'ሒሳብ', Values: 'እሴቶች', English: 'እንግሊዝኛ', Fidel: 'ፊደል' },
+  categories: { Bedtime: 'የመኝታ', Maths: 'ሒሳብ', Values: 'እሴቶች', English: 'እንግሊዝኛ', Fidel: 'ፊደል', Science: 'ሳይንስ', Health: 'ጤና', Culture: 'ባህል' },
   shelf: {
     tonight: 'የዛሬ ምሽት ተረት',
     letsRead: 'እናንብብ!',

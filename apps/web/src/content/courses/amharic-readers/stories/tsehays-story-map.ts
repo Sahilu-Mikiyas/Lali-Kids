@@ -16,7 +16,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "tsehays-story-map",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Tsehay's Story Map", am: "የፀሐይ የታሪክ ካርታ" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

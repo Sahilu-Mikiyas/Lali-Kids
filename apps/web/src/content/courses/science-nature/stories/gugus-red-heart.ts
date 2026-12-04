@@ -27,7 +27,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Gugu's Red Heart", am: "የጉጉ ቀይ ልብ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#D8343A",

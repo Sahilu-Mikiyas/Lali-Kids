@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugus-rhyme-day",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Gugu's Rhyme Hunt", am: "የጉጉ የግጥም አደን" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "gugus-tongue-trick",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Peek Out, Little Tongue", am: "ትንሽዬ ምላስ፣ ብቅ በይ!" },
   category: "English",
   ageBands: ["6-7", "8-9"],

@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "where-is-dimmet",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Where Is Dimmet?", am: "Where Is Dimmet? ድመቷ የት ናት?" },
   category: "English",
   ageBands: ["6-7", "8-9"],

@@ -24,7 +24,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Tsehay's Shadow", am: "የፀሐይ ጥላ" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#4A4A8A",

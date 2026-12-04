@@ -12,7 +12,7 @@ import { Home, Yard } from "./kit-places";
 import { Dabo, Mesob, Sparkles, Speech, SnackBowl } from "./kit-props";
 
 /*
-  "Tsehay's Wobbly Tooth": one living picture per page (12 pages). The wobbly front tooth; Mama
+  "Tsehay's New Tooth": one living picture per page (12 pages). The wobbly front tooth; Mama
   explains baby teeth and the grown-up tooth underneath; three shapes of teeth in the mirror;
   biting a carrot; tearing dabo crust and grinding kolo; Hawi's pointed teeth and the cow's flat
   ones; plink, the tooth comes out at dinner; Grandma's three kinds of food; energy foods;

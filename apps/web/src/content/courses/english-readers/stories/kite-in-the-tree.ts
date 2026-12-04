@@ -20,7 +20,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "kite-in-the-tree",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "The Kite in the Tree", am: "The Kite in the Tree፦ ዛፉ ላይ የቀረው ካይት" },
   category: "English",
   ageBands: ["6-7", "8-9"],

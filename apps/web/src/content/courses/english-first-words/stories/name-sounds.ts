@@ -21,7 +21,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "name-sounds",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "Names Have Sounds", am: "ስሞች ድምፅ አላቸው" },
   category: "English",
   ageBands: ["3-5", "6-7"],

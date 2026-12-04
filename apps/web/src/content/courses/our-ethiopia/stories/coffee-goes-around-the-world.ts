@@ -27,7 +27,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Long Journey of a Coffee Bean", am: "የአንዲት የቡና ፍሬ ረጅም ጉዞ" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#6A3A20",

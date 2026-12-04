@@ -19,7 +19,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "why-because",
   course: "english-readers",
-  pack: "story",
+  pack: "english",
   title: { en: "Why? Because!", am: "ለምን? ምክንያቱም!" },
   category: "English",
   ageBands: ["6-7", "8-9"],

@@ -19,7 +19,7 @@ const POEM = "ፀሐይ ወጣች ከሰማይ፣ ወፎች ዘመሩ ዛፍ ላ
 const story: Story = {
   id: "habens-clapping-poem",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Haben's Clapping Poem", am: "የሐበን የጭብጨባ ግጥም" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

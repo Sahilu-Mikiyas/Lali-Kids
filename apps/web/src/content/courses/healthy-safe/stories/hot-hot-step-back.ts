@@ -18,7 +18,7 @@ const story: Story = {
   course: "healthy-safe",
   pack: "story",
   title: { en: "Hot, Hot, Step Back!", am: "ትኩስ ነው፣ ወደ ኋላ!" },
-  category: "Values",
+  category: "Health",
   ageBands: ["3-5", "6-7"],
   isFree: false,
   color: "#E2553A",

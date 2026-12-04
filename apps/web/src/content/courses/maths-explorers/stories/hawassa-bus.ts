@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "hawassa-bus",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "The Bus to Hawassa", am: "ወደ ሀዋሳ የሚሄደው አውቶቡስ" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

@@ -1,7 +1,7 @@
 import type { Story } from "../../../stories";
 
 /*
-  "Tsehay's Wobbly Tooth" (level 2: teeth, and what our food does for us). Tsehay's front tooth
+  "Tsehay's New Tooth" (level 2: teeth, and what our food does for us). Tsehay's front tooth
   wobbles and she is worried. Mama explains baby teeth (20) and the grown-up teeth (32) waiting
   underneath. In the mirror Tsehay sees three shapes of teeth and wonders why. She tries: flat front
   teeth bite off a piece of carrot, pointed teeth tear the tough dabo crust, wide bumpy back teeth
@@ -27,8 +27,8 @@ const story: Story = {
   id: "tsehays-wobbly-tooth",
   course: "science-nature",
   pack: "story",
-  title: { en: "Tsehay's Wobbly Tooth", am: "የፀሐይ የሚነቃነቅ ጥርስ" },
-  category: "Values",
+  title: { en: "Tsehay's New Tooth", am: "የፀሐይ አዲስ ጥርስ" },
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#E2783A",

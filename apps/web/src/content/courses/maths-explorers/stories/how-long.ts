@@ -17,7 +17,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "how-long",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "How Long Does It Take?", am: "ምን ያህል ጊዜ ይወስዳል?" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

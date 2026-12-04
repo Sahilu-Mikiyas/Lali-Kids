@@ -27,7 +27,7 @@ const story: Story = {
   course: "our-ethiopia",
   pack: "story",
   title: { en: "The Tall Stones of Aksum", am: "የአክሱም ረጃጅም ድንጋዮች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#8A7A6A",

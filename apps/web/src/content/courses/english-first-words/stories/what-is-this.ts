@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "what-is-this",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "What Is This?", am: "What Is This? ይህ ምንድን ነው?" },
   category: "English",
   ageBands: ["3-5", "6-7"],

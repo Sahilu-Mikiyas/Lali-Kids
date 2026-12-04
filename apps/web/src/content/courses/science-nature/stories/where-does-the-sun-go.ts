@@ -22,7 +22,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Where Does the Sun Go?", am: "ፀሐይ የት ትሄዳለች?" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#E8A23A",

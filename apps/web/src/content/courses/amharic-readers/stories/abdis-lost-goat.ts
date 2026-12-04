@@ -16,7 +16,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "abdis-lost-goat",
   course: "amharic-readers",
-  pack: "story",
+  pack: "fidel",
   title: { en: "Abdi and the Lost Goat", am: "አብዲና የጠፋችው ፍየል" },
   category: "Fidel",
   ageBands: ["6-7", "8-9"],

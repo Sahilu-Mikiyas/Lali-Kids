@@ -29,7 +29,7 @@ const story: Story = {
   course: "science-nature",
   pack: "story",
   title: { en: "Can It Change Back?", am: "ተመልሶ ይቀየራል?" },
-  category: "Values",
+  category: "Science",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#C9602A",

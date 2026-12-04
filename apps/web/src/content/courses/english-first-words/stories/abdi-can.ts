@@ -18,7 +18,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "abdi-can",
   course: "english-first-words",
-  pack: "story",
+  pack: "english",
   title: { en: "I Can!", am: "I Can! እችላለሁ!" },
   category: "English",
   ageBands: ["3-5", "6-7"],

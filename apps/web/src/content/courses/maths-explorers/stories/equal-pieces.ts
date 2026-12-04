@@ -15,7 +15,7 @@ import type { Story } from "../../../stories";
 const story: Story = {
   id: "equal-pieces",
   course: "maths-explorers",
-  pack: "story",
+  pack: "numbers",
   title: { en: "Equal Pieces, Please!", am: "እባካችሁ እኩል ቁረጡ!" },
   category: "Maths",
   ageBands: ["6-7", "8-9"],

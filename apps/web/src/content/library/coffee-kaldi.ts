@@ -18,7 +18,7 @@ const story: Story = {
   id: "coffee-kaldi",
   pack: "story",
   title: { en: "Kaldi and the Dancing Goats", am: "ካልዲና የሚደንሱት ፍየሎች" },
-  category: "Values",
+  category: "Culture",
   ageBands: ["6-7", "8-9"],
   isFree: false,
   color: "#8E4E2E",
