@@ -80,8 +80,8 @@ export async function narrationForFamily(storyId: string, familyId: string | nul
 export function withNarration(story: Story, narration: StoryNarration | null): Story {
   if (!narration || !Object.keys(narration).length) return story;
   const audio = story.pages.map((_, i) => ({ ...(story.audio?.[i] ?? {}) }));
-  const wordTimes = story.pages.map(() => ({}) as Partial<Record<Lang, number[]>>);
-  const narrators = story.pages.map(() => ({}) as Partial<Record<Lang, string>>);
+  const wordTimes = story.pages.map((_, i) => ({ ...(story.wordTimes?.[i] ?? {}) }) as Partial<Record<Lang, number[]>>);
+  const narrators = story.pages.map((_, i) => ({ ...(story.narrators?.[i] ?? {}) }) as Partial<Record<Lang, string>>);
   for (const [p, byLang] of Object.entries(narration)) {
     const i = Number(p);
     if (!audio[i]) continue;

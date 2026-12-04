@@ -1,6 +1,7 @@
 import { COURSE_STORIES } from './courses/stories';
 import { LIBRARY } from './library';
 import { TEST_STORIES } from './test-fixtures';
+import narrationEn from './narration-en.json';
 
 export type Lang = 'en' | 'am';
 
@@ -851,8 +852,26 @@ const LAUNCH: Story[] = [
   },
 ];
 
+/**
+ * English narration of the free stories and package tasters (Kokoro, made by
+ * video/narrate-kokoro.py): page -> { url, durationMs, wordTimes }. Pages that say {name}
+ * have none, so the reader's own voice reads them with the child's name.
+ */
+type MadeNarration = Record<string, Record<string, { url: string; durationMs: number; wordTimes: number[] | null }>>;
+const NARRATION_EN = narrationEn as MadeNarration;
+
+function narrated(story: Story): Story {
+  const made = NARRATION_EN[story.id];
+  if (!made || story.audio) return story;
+  return {
+    ...story,
+    audio: story.pages.map((_, i) => (made[i] ? { en: made[i].url } : {})),
+    wordTimes: story.pages.map((_, i) => (made[i]?.wordTimes ? { en: made[i].wordTimes! } : {})),
+  };
+}
+
 /** Every story in the library: the launch stories, then one file per story in ./library. */
-export const STORIES: Story[] = [...LAUNCH, ...LIBRARY, ...COURSE_STORIES, ...TEST_STORIES];
+export const STORIES: Story[] = [...LAUNCH, ...LIBRARY, ...COURSE_STORIES, ...TEST_STORIES].map(narrated);
 
 export function getStory(id: string): Story | undefined {
   return STORIES.find((s) => s.id === id);

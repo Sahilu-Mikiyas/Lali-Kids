@@ -54,6 +54,9 @@ Put the narrator's clips in `narration/<lang>/`: `intro.mp3` (the title and "A L
 so re-run `plan.mjs`, `record.mjs` (in a fresh segments folder) and `assemble.mjs` after changing
 any clip.
 
+- **Story narration in the reader:** the free stories and package tasters have English
+  narration made with Kokoro by `video/narrate-kokoro.py` (files in `public/narration/en/`, word
+  times in `src/content/narration-en.json`). Re-run it after changing a free story's English.
 - **Real narrators** are the plan, above all for Amharic: there is no good computer voice for
   Amharic, and the rule stands that an English voice never reads Amharic. The recordings made for
   the reader (Admin → narration) can be exported for this, one clip per page.

@@ -178,7 +178,11 @@ async function getStoryForReading(ctx: Ctx, id: string) {
   const profile = ctx.me ? await profileOf(ctx.me) : null;
   // Voice-actor narration: free stories and tasters for everyone, paid ones with Family and VIP (src/lib/entitlements.ts).
   const ent = await familyEntitlements(ctx.me?.user.id ?? null, profile?.role);
-  const narrated = async (story: Story, free: boolean) => (free || ent.narration ? withNarration(story, await signedNarration(story.id).catch(() => null)) : story);
+  // Built-in narration files are on this site (/narration/...): the app needs whole addresses.
+  const origin = originFrom(ctx.request.headers);
+  const whole = (story: Story): Story =>
+    story.audio ? { ...story, audio: story.audio.map((p) => Object.fromEntries(Object.entries(p).map(([l, u]) => [l, u && u.startsWith("/") ? origin + u : u]))) } : story;
+  const narrated = async (story: Story, free: boolean) => whole(free || ent.narration ? withNarration(story, await signedNarration(story.id).catch(() => null)) : story);
   if (builtIn?.isFree) return json({ story: await narrated({ ...builtIn, pack: packOf(builtIn) }, true) });
   // A learning package's story, for a family that has the package (the app's lessons use this).
   if (builtIn?.course && ctx.me && (await familyHasCourse(ctx.me.user.id, builtIn.course, profile?.role))) {
