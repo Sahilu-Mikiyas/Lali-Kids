@@ -9,6 +9,7 @@ import { storyOpenFor } from "@/lib/stories";
 import { hasSecretKey, isSupabaseConfigured } from "@/lib/supabase/env";
 import { requestUser, type RequestUser } from "@/lib/supabase/request-user";
 import { createSupabaseAdmin } from "@/lib/supabase/server";
+import { kokoroNarration } from "./kokoro";
 import { cleanNarrator, cleanWordTimes, NARRATION_BUCKET, NARRATION_MAX_BYTES, NARRATION_TYPES, narrationType, type PageNarration, type StoryNarration } from "./shared";
 
 /*
@@ -49,7 +50,9 @@ async function sign(paths: string[]): Promise<Map<string, string>> {
 /** A story's narration with fresh links. Callers check access first. Null when unavailable. */
 export async function signedNarration(storyId: string): Promise<StoryNarration | null> {
   const rows = await rowsFor(storyId);
-  if (!rows) return null;
+  // Paid library stories also have Kokoro narration: recorded pages replace it page by page.
+  const made = kokoroNarration(storyId);
+  if (!rows) return Object.keys(made).length ? made : null;
   const links = await sign(rows.map((r) => r.path));
   const out: StoryNarration = {};
   for (const r of rows) {
@@ -57,6 +60,7 @@ export async function signedNarration(storyId: string): Promise<StoryNarration |
     if (!url) continue;
     (out[r.page] ??= {})[r.lang] = { url, narrator: r.narrator, durationMs: r.duration_ms, wordTimes: cleanWordTimes(r.word_times) ?? [] };
   }
+  for (const [p, byLang] of Object.entries(made)) if (byLang.en && !out[Number(p)]?.en) (out[Number(p)] ??= {}).en = byLang.en;
   return out;
 }
 

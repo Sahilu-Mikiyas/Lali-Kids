@@ -23,6 +23,8 @@ model_dir, stories_path, public_dir, manifest_path = sys.argv[1:]
 VOICE, SPEED = os.environ.get("KOKORO_VOICE", "af_heart"), float(os.environ.get("KOKORO_SPEED", "0.92"))
 ETHIOPIC = re.compile("[ሀ-᎟ⶀ-⷟꬀-꬯]")
 SAY = [(re.compile(r"\bLali\b"), "Lahlee"), (re.compile(r"\bTsehay\b"), "Tsehai")]
+# Sound words with no vowel, which espeak would spell out letter by letter ("S-H-H")
+SOUNDS = {"sh": "ʃː", "shh": "ʃːː", "shhh": "ʃːːː", "zzz": "zːːː", "mmm": "mːːː", "brrr": "bɹːːː", "grr": "ɡɹːː", "grrr": "ɡɹːːː"}
 
 k = Kokoro(os.path.join(model_dir, "kokoro-v1.0.onnx"), os.path.join(model_dir, "voices-v1.0.bin"))
 vocab = k.tokenizer.vocab
@@ -38,6 +40,13 @@ def word_phonemes(word: str) -> str:
     if not re.search(r"[A-Za-z0-9+=]", word):
         # punctuation only: keep the marks the model knows (pauses), no sound of its own
         return "".join(c for c in word if c in vocab and c != " ")
+    core = re.sub(r"[^A-Za-z-]", "", word).lower()
+    parts = core.split("-") if core else []
+    if parts and all(p in SOUNDS for p in parts):
+        lead = re.match(r"^[^A-Za-z]*", word).group(0)
+        tail = re.search(r"[^A-Za-z]*$", word).group(0)
+        keep = lambda x: "".join(c for c in x if c in vocab)
+        return keep(lead) + "".join(SOUNDS[p] for p in parts) + keep(tail)
     ph = k.tokenizer.phonemize(word, "en-us")
     return " ".join("".join(c for c in part if c in vocab) for part in ph.split())
 
